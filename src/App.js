@@ -9,6 +9,8 @@ import Signup from './components/Signup';
 import Login from './components/Login';
 import Footer from './components/Footer';
 import './App.css';
+import Recommendation from './components/Recommendation';
+import Offer from './components/Offer';
 
 function App() {
   return (
@@ -22,6 +24,8 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
       </Routes>
+      <Recommendation/>
+      <Offer/>
       <Footer/>
     </div>
   );
