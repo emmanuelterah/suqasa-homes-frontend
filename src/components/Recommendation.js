@@ -43,6 +43,13 @@ const Data = [
         destTitle: 'Ranch and upcountry',
         location: 'Laikipia',
         grade: 'Serene Environment',
+    },
+    {
+        id: 6,
+        imgSrc: city2,
+        destTitle: 'Ranch and upcountry',
+        location: 'Magadi',
+        grade: 'Serene Environment',
     }
 ]
 
