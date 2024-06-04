@@ -27,6 +27,22 @@ function Home() {
               </div>
 
               <div className='homeCard grid'>
+
+                  <div className='propertyTypeDiv'>
+                      <label htmlFor='propertyType'>
+                          Property Type
+                      </label>
+
+                      <select id='propertyType' name='propertyType'>
+                          <option value='house'>House</option>
+                          <option value='apartment'>Apartment</option>
+                          <option value='villa'>Villa</option>
+                          <option value='condo'>Condo</option>
+                          
+                      </select>
+                  </div>
+
+
                   <div className='locationDiv'>
                       <label htmlFor='location'>
                         Location
@@ -34,6 +50,20 @@ function Home() {
 
                       <input type="text" placeholder='Dream Location'>
                       </input> 
+                  </div>
+
+                  <div className='bedroomsDiv'>
+                      <label htmlFor='bedrooms'>
+                          Bedrooms
+                      </label>
+                      <select id='bedrooms' className='bedrooms'>
+                          <option value='1'>1 Bedroom</option>
+                          <option value='2'>2 Bedrooms</option>
+                          <option value='3'>3 Bedrooms</option>
+                          <option value='4'>4 Bedrooms</option>
+                          <option value='5'>5 Bedrooms</option>
+                          {/* Add more options as needed */}
+                      </select>
                   </div>
 
                   <div className='distDiv'>

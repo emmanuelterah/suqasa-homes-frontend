@@ -20,7 +20,7 @@
     align-items: center;
     justify-content: center;
     margin: auto;
-    margin-bottom: 4%;
+    margin-bottom: 5%;
     position: relative;
 
     .secContainer {
@@ -47,12 +47,12 @@
 
             .btn {
                 margin-top: 1rem;
-                padding: 0.6rem 1.5rem;
+                padding: 0.6rem 3rem;
             }
         }
 
         .homeCard {
-            width: 100%;
+            width: 90%;
             border-radius: 1rem;
             padding: 2rem;
             background: var(--whiteColor);
@@ -67,7 +67,7 @@
             left: 50%;
             box-shadow: 0 2px 8px 4px rgba(178, 178, 178, 0.45);
 
-            .locationDiv, .distDiv, .priceDiv {
+            .locationDiv, .distDiv, .priceDiv, .bedroomsDiv, .propertyTypeDiv {
 
                 width: 100%;
 
@@ -79,7 +79,7 @@
                   padding-bottom: .4rem;
                 }
 
-                input {
+                input, select {
                     width: 100%;
                     background: var(--inputColor);
                     border-radius: 10px;
@@ -148,7 +148,7 @@
         .secContainer {
             .homeCard {
                 bottom: -20%;
-                grid-template-columns: repeat(4, 1fr);
+                grid-template-columns: repeat(3, 1fr);
             }
         }
     }
