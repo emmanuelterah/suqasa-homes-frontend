@@ -19,13 +19,23 @@
   /* box-shadow: 0 2px 8px 2px rgba(178, 178, 178, 0.334 ); */
 }
 
+.App {
+  margin: 0 auto;
+}
+
 a {
   text-decoration: none;
+  font-size: 18px;
 }
 
 
 li {
   list-style-type: none;
+  font-size: 18px;
+}
+
+li a {
+  font-size: 18px;
 }
 
 .section {
@@ -86,7 +96,7 @@ li {
 
 
 .secIntro p {
-  font-size: 13px;
+  font-size: 18px;
   color: var(--textColor);
   font-weight: 500;
 }
