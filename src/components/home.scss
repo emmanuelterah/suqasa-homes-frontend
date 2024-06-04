@@ -11,7 +11,7 @@
 }
 
 .home {
-    height: 100vh;
+    height: 85vh;
     background: linear-gradient(rgba(33,33, 33, 0.522), rgba(33, 33, 33, 0.233)), url(../Assets/homepage.jpg);
     background-position: center;
     background-size: cover;
@@ -37,6 +37,7 @@
                 color: var(--whiteColor);
                 opacity: .9;
                 font-size: 13px;
+                font-weight: 300;
                 padding: 1rem 0;
                 max-width: 70%;
                 text-align: center;
@@ -44,21 +45,29 @@
             }
 
             .btn {
+                margin-top: 1rem;
                 padding: 0.6rem 1.5rem;
             }
         }
 
         .homeCard {
-            width: 80%;
+            width: 90%;
             border-radius: 1rem;
-            padding: 2rem;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+            padding-left: 2rem;
+            padding-right: 2rem;
+
             background: var(--whiteColor);
             position: absolute;
             gap: 1rem;
             justify-content: center;
-            bottom: -35%;
+            bottom: -20%;
+            align-items: center;
+            justify-content: center;
             transform: translate(-50%);
             left: 50%;
+            margin-bottom: 2%;
             box-shadow: 0 2px 8px 4px rgba(178, 178, 178, 0.45);
 
             .locationDiv, .distDiv, .priceDiv {
@@ -74,12 +83,12 @@
                 }
 
                 .input {
-                    width: 100%;
+                    width: 80%;
                     background: var(--inputColor);
                     border-radius: 10px;
                     border: none;
-                    padding: 10px;
-                    font-size: 13px;
+                    padding: 14px;
+                    font-size: 15px;
                     font-weight: 500;
 
                     &::placeholder{
@@ -99,6 +108,22 @@
                 padding: .6rem 1.5rem;
                 color: var(--whiteColor);
                 font-weight: 600;
+            }
+        }
+    }
+}
+
+
+@media screen and (min-width: 480px) {
+    .home {
+        .secContainer {
+            .homeCard{
+                bottom: -100px;
+                width: 90%;
+                grid-template-columns: repeat(2, 1fr);
+                .btn {
+                    transform: translateY(15px);
+                }
             }
         }
     }
