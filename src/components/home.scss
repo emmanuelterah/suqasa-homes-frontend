@@ -110,14 +110,29 @@
     }
 }
 
+@media screen and (min-width: 320px) {
+    .home {
+        .secContainer {
+            .homeCard{
+                bottom: -140px;
+                width: 90%;
+                grid-template-columns: repeat(2, 1fr);
+                .btn {
+                    transform: translateY(15px);
+                }
+            }
+        }
+    }
+}
+
 
 @media screen and (min-width: 480px) {
     .home {
         .secContainer {
             .homeCard{
-                bottom: -100px;
+                bottom: -120px;
                 width: 90%;
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(3, 1fr);
                 .btn {
                     transform: translateY(15px);
                 }
