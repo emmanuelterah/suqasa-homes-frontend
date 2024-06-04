@@ -2,6 +2,10 @@ import React from 'react'
 import { BsArrowLeftShort, BsArrowRightShort, BsDot } from 'react-icons/bs'
 import "./recommendation.scss"
 import nairobi1 from "../Assets/nairobi1.jpg"
+import city1 from "../Assets/city1_11zon.jpg"
+import city2 from "../Assets/city2_11zon.jpg"
+import city3 from "../Assets/city3.jpg"
+import city4 from "../Assets/city4.jpg"
 
 
 const Data = [
@@ -14,30 +18,30 @@ const Data = [
     },
     {
         id: 2,
-        imgSrc: nairobi1,
+        imgSrc: city1,
         destTitle: 'Machu Ndichu',
-        location: 'Nakuru',
+        location: 'Nairobi',
         grade: 'Serene Environment',
     },
     {
         id: 3,
-        imgSrc: nairobi1,
+        imgSrc: city2,
         destTitle: 'Machu Ndichu',
-        location: 'Nakuru',
+        location: 'Nyeri',
         grade: 'Serene Environment',
     },
     {
         id: 4,
-        imgSrc: nairobi1,
+        imgSrc: city3,
         destTitle: 'Machu Ndichu',
-        location: 'Nakuru',
+        location: 'Nairobi',
         grade: 'Serene Environment',
     },
     {
         id: 5,
-        imgSrc: nairobi1,
+        imgSrc: city4,
         destTitle: 'Machu Ndichu',
-        location: 'Nakuru',
+        location: 'Laikipia',
         grade: 'Serene Environment',
     }
 ]
@@ -65,13 +69,13 @@ const Recommendation = () => {
             </div>
 
             <div className='mainContent grid'>
-                {Data.map(({id, imgSrc, descTitle, location, grade})=>{
+                {Data.map(({id, imgSrc, destTitle, location, grade})=>{
                     return(
                         <div className='singleDestination'>
                             <div className='destImage'>
                                 <img src={imgSrc} alt="title"/>
                                 <div className='overlayInfo'>
-                                    <h3>{descTitle}</h3>
+                                    <h3>{destTitle}</h3>
                                     <p>
                                         {Location}
                                     </p>

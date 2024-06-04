@@ -5,6 +5,11 @@ import { MdAirportShuttle, MdBathtub, MdKingBed, MdLocationOn } from 'react-icon
 import "./offer.scss"
 
 import nairobi1 from "../Assets/nairobi1.jpg"
+import city1 from "../Assets/city1_11zon.jpg"
+import city2 from "../Assets/city2_11zon.jpg"
+import city3 from "../Assets/city3.jpg"
+import city4 from "../Assets/city4.jpg"
+
 
 const Offers = [
     {
@@ -16,24 +21,31 @@ const Offers = [
     },
     {
         id: 2,
-        imgSrc:nairobi1,
+        imgSrc:city1,
         descTitle: 'Gotha City',
         location: 'Nairobi',
         price: 'ksh. 25000'
     },
     {
         id: 3,
-        imgSrc:nairobi1,
+        imgSrc:city2,
         descTitle: 'Gotha City',
         location: 'Nairobi',
-        price: 'ksh. 25000'
+        price: 'ksh. 99000'
     },
     {
         id: 4,
-        imgSrc:nairobi1,
+        imgSrc:city3,
         descTitle: 'Gotha City',
         location: 'Nairobi',
-        price: 'ksh. 25000'
+        price: 'ksh. 160000'
+    },
+    {
+        id: 5,
+        imgSrc:city4,
+        descTitle: 'Gotha City',
+        location: 'Nairobi',
+        price: 'ksh. 111000'
     },
 ]
 
