@@ -47,6 +47,13 @@ const Offers = [
         location: 'Nairobi',
         price: 'ksh. 111000'
     },
+    {
+        id: 6,
+        imgSrc:city2,
+        descTitle: 'Gotha City',
+        location: 'Nairobi',
+        price: 'ksh. 85000'
+    },
 ]
 
 
