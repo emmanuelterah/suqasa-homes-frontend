@@ -20,6 +20,7 @@
     align-items: center;
     justify-content: center;
     margin: auto;
+    margin-bottom: 4%;
     position: relative;
 
     .secContainer {
@@ -129,6 +130,7 @@
     }
 }
 
+
 @media screen and (min-width: 556px) {
     .home {
         .secContainer {
@@ -155,6 +157,7 @@
         }
     }
 }
+
 
 @media screen and (min-width: 720px) {
     .home {
