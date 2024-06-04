@@ -52,28 +52,24 @@
         }
 
         .homeCard {
-            width: 90%;
+            width: 100%;
             border-radius: 1rem;
-            padding-top: 2rem;
-            padding-bottom: 2rem;
-            padding-left: 2rem;
-            padding-right: 2rem;
+            padding: 2rem;
             background: var(--whiteColor);
             position: absolute;
             gap: 1rem;
             justify-content: center;
             bottom: -20%;
+            margin-bottom: 4%;
             align-items: center;
             justify-content: center;
             transform: translate(-50%);
             left: 50%;
-            margin-bottom: 2%;
             box-shadow: 0 2px 8px 4px rgba(178, 178, 178, 0.45);
 
             .locationDiv, .distDiv, .priceDiv {
 
                 width: 100%;
-                flex-wrap: wrap;
 
                 label {
                   display: block;
@@ -83,8 +79,8 @@
                   padding-bottom: .4rem;
                 }
 
-                .input {
-                    width: 80%;
+                input {
+                    width: 100%;
                     background: var(--inputColor);
                     border-radius: 10px;
                     border: none;
