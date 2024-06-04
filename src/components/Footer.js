@@ -46,10 +46,32 @@ function Footer() {
                     <a href='#'>Contact</a>
                 </li>
 
+                
+            </div>
+
+            <div className='footerLinks'>
+                <span className='linkTitle'>
+                    Helpful Links
+                </span>
+
+                <li>
+                    <a href='#'>Location</a>
+                </li>
+
+                <li>
+                    <a href='#'>Support</a>
+                </li>
+
+                <li>
+                    <a href='#'>Terms & Conditions</a>
+                </li>
+
                 <li>
                     <a href='#'>Privacy</a>
                 </li>
+            </div>
 
+            <div className='footerLinks'>
                 <span className='linkTitle'>
                   Contact Us
                 </span>
@@ -57,7 +79,7 @@ function Footer() {
                 <span className='phone'>+444 565 6654</span>
                 <span className='email'>suqasaproperties@gmail.com</span>
                 
-                
+              
             </div>
 
             

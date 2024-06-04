@@ -32,7 +32,7 @@
 
                 .icon {
                     color: var(--PrimaryColor);
-                    font-size: 25px;
+                    font-size: 32px;
                     margin-right: 10px;
                 }
             }
@@ -158,7 +158,7 @@
                     .navLink {
                         color: var(--whiteColor);
                         padding: 0.45rem;
-                        font-size: 0.9rem;
+                        font-size: 20px;
                         font-weight: 400;
                         &:hover {
                             color: var(--PrimaryColor);
@@ -167,7 +167,7 @@
                 }
 
                 .btn {
-                   margin-left: 1rem;
+                   margin-left: 18px;
                    
                    a {
                     color: var(--whiteColor);
