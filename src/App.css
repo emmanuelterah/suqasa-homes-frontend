@@ -129,8 +129,6 @@ input {
 }
 
 @media screen and (min-width: 1240px) {
-
-
   .container {
      width: 75% !important;
      margin: auto !important;
