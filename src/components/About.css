@@ -1,3 +1,6 @@
+
+/* Global styles */
+
 :root {
   --PrimaryColor: hsl(26, 93%, 50%);
   --HoverColor: hsl(26, 90%, 42%);
@@ -8,126 +11,113 @@
   --greyBg: hsl(0, 0%, 96%);
   --greyText: rgb(190, 190, 190);
   --inputColor: hsl(330, 12%, 97%);
-  /* box-shadow: 0 2px 8px 2px rgba(178, 178, 178, 0.334 ); */
 }
-.about-us-container {
-    width: 100%;
+
+
+
+
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+.about-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.about-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.about-content > div {
+  overflow-y: auto;
+  max-height: calc(100vh - 160px); /* Adjusted to account for footer and padding */
+}
+
+.about-div,
+.mission,
+.values,
+.vision {
+  display: flex;
+  flex-wrap: wrap; /* Allows items to wrap to the next line */
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 60px;
+  border: 2px solid #eee; /* Add border */
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.about-div img,
+.mission img,
+.values img,
+.vision img {
+  width: 40%; /* Adjusted image width */
+  max-width: 300px; /* Limited maximum width */
+  border-radius: 15px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.description-about,
+.description-mission,
+.description-vision {
+  flex: 1;
+  font-size: 1.2rem;
+  text-align: left;
+  padding: 0 20px;
+}
+
+.subtitle {
+  font-size: 2rem;
+  margin-bottom: 20px;                   
+ color: var(--PrimaryColor);
+
+}
+.title{
+ 
+  color: var(--PrimaryColor);
+
+}
+
+.footer {
+  padding: 20px;
+  background-color: #f4f4f4;
+  text-align: center;
+}
+
+/* Media queries for responsiveness */
+@media screen and (max-width: 768px) {
+  .about-content {
+    padding: 40px;
   }
-  
-  .about-us-content {
-    max-width: 900px;
-    display: flex;
-    flex-direction: column;
-    padding-left: 200px;
-  }
-  
-  .title {
-    color: var(--PrimaryColor);
-    font-size: 3rem;
-    margin-bottom: 30px;
-    text-align: center;
-  }
-  
-  .subtitle {
-    color: var(--PrimaryColor);
-    font-size: 2rem;
-    margin-top: 40px;
-    margin-bottom: 20px;
-  }
-  
-  .description {
-    color: #333;
-    font-size: 1.2rem;
-    margin-bottom: 20px;
-  }
-  
-  .feature-list {
-    list-style-type: none;
-    padding-left: 15px;
-    text-align: justify;
-  }
-  
-  .feature-item {
-    margin-bottom: 15px;
-  }
-  
-  /* Add box shadow to separate sections */
-  .about-us-conten-t > * {
-    box-shadow: 0px 5px 15px rgba(0, 128, 0, 0.1);
-  }
-  
-  .about-div {
-    display: flex;
-    flex-direction: row;
-  }
-  
-  .about-div img {
-    max-width: 45%;
-    max-height: 45%;
-    border-radius: 20px;
-  }
-  
-  .description-about {
-    color: #333;
-    font-size: 1.2rem;
-    margin-bottom: 20px;
-    padding-top: 25px;
-    padding-left: 15px;
-    text-align: justify;
-  }
-  
-  .mission {
-    display: flex;
-    flex-direction: row;
-  }
-  
-  .description-mission {
-    color: #333;
-    font-size: 1.2rem;
-    margin-bottom: 20px;
-    padding-top: 25px;
-    padding-right: 15px;
-    text-align: justify;
-  }
-  
-  .mission img {
-    max-width: 45%;
-    max-height: 45%;
-    border-radius: 20px;
-  }
-  
-  .values {
-    display: flex;
-    flex-direction: row;
-  }
-  
-  .values img {
-    height: 45%;
-    max-width: 45%;
-    padding-top: 55px;
-    border-radius: 20px;
-  }
-  
+
+  .about-div,
+  .mission,
+  .values,
   .vision {
-    display: flex;
-    flex-direction: row;
+    margin-bottom: 40px;
   }
-  
+
+  .about-div img,
+  .mission img,
+  .values img,
   .vision img {
-    max-width: 45%;
-    max-height: 25%;
-    padding-bottom: 40px;
-    border-radius: 20px;
-  }
-  
-  .description-vision {
-    color: #333;
-    font-size: 1.2rem;
+    width: 100%;
+    max-width: none;
     margin-bottom: 20px;
-    padding-top: 50px;
-    padding-right: 15px;
-    text-align: justify;
-    padding-top: 30px;
   }
-  
-  
+}
