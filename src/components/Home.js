@@ -6,7 +6,10 @@ import "../App.css"
 import Navbar from './Navbar';
 import Footer from './Footer';
 
+
 function Home() {
+
+
   return (
     <div>
         <Navbar/>
@@ -62,7 +65,7 @@ function Home() {
                           <option value='3'>3 Bedrooms</option>
                           <option value='4'>4 Bedrooms</option>
                           <option value='5'>5 Bedrooms</option>
-                          {/* Add more options as needed */}
+                          {/* {Add more options as needed } */}
                       </select>
                   </div>
 

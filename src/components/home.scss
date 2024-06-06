@@ -117,11 +117,15 @@
                 bottom: -140px;
                 width: 90%;
                 grid-template-columns: repeat(2, 1fr);
+                transform: translate(-50%);
+                position: absolute;
                 .btn {
                     transform: translateY(15px);
                 }
             }
         }
+
+        
     }
 }
 
@@ -185,6 +189,22 @@
                 .subTitle {
                     width: 70%;
                 }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .home {
+        .secContainer {
+            .homeText {
+                .subTitle {
+                    font-size: 20px;
+                }
+            }
+
+            .homeCard {
+                width: 70%;
             }
         }
     }
