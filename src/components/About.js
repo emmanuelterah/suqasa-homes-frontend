@@ -8,7 +8,6 @@ import {
   faHandDots,
 } from '@fortawesome/free-solid-svg-icons';
 import './About.css';
-import Footer from './Footer';
 
 const About = () => {
   return (
@@ -60,7 +59,6 @@ const About = () => {
             <img src="https://images.unsplash.com/photo-1492889971304-ac16ab4a4a5a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fGJlYXV0aWZ1bCUyMGhvdXNlfGVufDB8fDB8fHww" alt="Future Vision" />
           </div>
         </div>
-        <Footer className="footer" />
       </div>
     </>
   );
