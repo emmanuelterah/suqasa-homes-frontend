@@ -46,15 +46,36 @@ body {
   width: 60%;
 }
 
-.contact-left h1 {
+.contact-left-first h1 {
   font-size: 2.5rem;
   color: #333;
-  margin-bottom: 1rem;
+  margin-bottom: 3%;
+  margin: 0 auto;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
 }
 
-.contact-left p {
-  margin-bottom: 1rem;
+.contact-left-first p {
+  margin-top: 5%;
+  font-size: 18px;
   color: #555;
+}
+
+.contact-info {
+  display: flex;
+  align-items: center;
+  margin-top: 7%;
+  bottom: 0;
+}
+
+
+.contact-info-part {
+  display: flex;
+  flex-direction:column;
+  align-items: center;
+  margin: 0 auto;
+  bottom: 0;
 }
 
 .contact-info p {
@@ -81,6 +102,7 @@ body {
 .details-container {
   background: #ff9800;
   padding: 1rem;
+  margin: 0 auto;
   border-radius: 10px;
   text-align: center;
   margin-bottom: 1.5rem;
@@ -111,7 +133,7 @@ body {
   border-radius: 10px;
   width: 100%;
   max-width: 500px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
 }
 
 .contact-form .form-group {
