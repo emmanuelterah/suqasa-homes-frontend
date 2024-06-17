@@ -6,12 +6,21 @@ import {
   faMoneyCheck,
   faComments,
   faHandDots,
-} from '@fortawesome/free-solid-svg-icons';
+} 
+from '@fortawesome/free-solid-svg-icons';
 import './About.css';
+import Hero from './Hero'
+import wen from "../Assets/wen-about.jpg";
 
 const About = () => {
   return (
     <>
+      <Hero
+      cName="hero-about"
+      heroImg={wen}
+      title="About"
+      btnClass="hide"
+      />
       <div className="about-container">
         <div className="about-content">
           <h1 className="title">About Suqasa</h1>

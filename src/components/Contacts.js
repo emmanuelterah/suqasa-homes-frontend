@@ -9,6 +9,8 @@ import { faLocationPin, faPhone } from '@fortawesome/free-solid-svg-icons';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './Contacts.css';
+import Hero from './Hero';
+import contact from "../Assets/wen-contact.jpg"
 
 const Contacts = () => {
   const form = useRef();
@@ -36,6 +38,13 @@ const Contacts = () => {
   };
 
   return (
+    <>
+    <Hero 
+       cName="hero-contact"
+       heroImg={contact}
+       title="Contact"
+       btnClass="hide"
+      />
     <div className="contact-page">
       <div className="contact-container">
         <div className="contact-left">
@@ -84,6 +93,7 @@ const Contacts = () => {
       </div>
       <ToastContainer />
     </div>
+    </>
   );
 };
 
