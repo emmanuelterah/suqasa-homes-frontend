@@ -17,7 +17,7 @@ const App = () => {
   return (
     <main>
         <Sidebar>
-            
+
         </Sidebar>
     </main>
   )
