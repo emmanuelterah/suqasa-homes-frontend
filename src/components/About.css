@@ -53,9 +53,20 @@
   display: flex;
   margin: 0 auto;
   text-align: start;
+  width: 92%;
+  margin: 0 auto;
 
 
 }
+
+
+.History img {
+  display: flex;
+  width: 90%;
+  height: 40vh;
+  margin: 0 auto;
+}
+
 
 .History ul, .our-services ul {
   list-style: none;
