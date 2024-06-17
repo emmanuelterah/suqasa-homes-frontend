@@ -27,18 +27,23 @@ body {
   background-color: #ffffff;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  max-width: 1200px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+  border: transparent;
   width: 100%;
+  margin-left: 2%;
+  margin-right: 2%;
+  height: 80%;
 }
 
 .contact-left, .contact-right {
   padding: 2rem;
+  margin: 0 auto; 
 }
 
 .contact-left {
   background-color: #f9f9f9;
   border-right: 1px solid #ddd;
+  width: 60%;
 }
 
 .contact-left h1 {
@@ -129,6 +134,7 @@ body {
 }
 
 .contact-form button {
+  display: flex;
   background: #ff9800;
   color: #fff;
   border: none;
@@ -137,6 +143,7 @@ body {
   border-radius: 8px;
   transition: background 0.3s, transform 0.3s;
   font-size: 1rem;
+  margin: 0 auto;
 }
 
 .contact-form button:hover {
