@@ -20,7 +20,11 @@
     align-items: center;
     justify-content: center;
     margin: auto;
+<<<<<<< HEAD
     margin-bottom: 5%;
+=======
+    margin-bottom: 4%;
+>>>>>>> origin/wendy
     position: relative;
 
     .secContainer {
@@ -47,12 +51,20 @@
 
             .btn {
                 margin-top: 1rem;
+<<<<<<< HEAD
                 padding: 0.6rem 3rem;
+=======
+                padding: 0.6rem 1.5rem;
+>>>>>>> origin/wendy
             }
         }
 
         .homeCard {
+<<<<<<< HEAD
             width: 90%;
+=======
+            width: 100%;
+>>>>>>> origin/wendy
             border-radius: 1rem;
             padding: 2rem;
             background: var(--whiteColor);
@@ -67,7 +79,11 @@
             left: 50%;
             box-shadow: 0 2px 8px 4px rgba(178, 178, 178, 0.45);
 
+<<<<<<< HEAD
             .locationDiv, .distDiv, .priceDiv, .bedroomsDiv, .propertyTypeDiv {
+=======
+            .locationDiv, .distDiv, .priceDiv {
+>>>>>>> origin/wendy
 
                 width: 100%;
 
@@ -79,7 +95,11 @@
                   padding-bottom: .4rem;
                 }
 
+<<<<<<< HEAD
                 input, select {
+=======
+                input {
+>>>>>>> origin/wendy
                     width: 100%;
                     background: var(--inputColor);
                     border-radius: 10px;
@@ -110,6 +130,7 @@
     }
 }
 
+<<<<<<< HEAD
 @media screen and (min-width: 320px) {
     .home {
         .secContainer {
@@ -125,14 +146,22 @@
     }
 }
 
+=======
+>>>>>>> origin/wendy
 
 @media screen and (min-width: 480px) {
     .home {
         .secContainer {
             .homeCard{
+<<<<<<< HEAD
                 bottom: -120px;
                 width: 90%;
                 grid-template-columns: repeat(3, 1fr);
+=======
+                bottom: -100px;
+                width: 90%;
+                grid-template-columns: repeat(2, 1fr);
+>>>>>>> origin/wendy
                 .btn {
                     transform: translateY(15px);
                 }
@@ -163,7 +192,11 @@
         .secContainer {
             .homeCard {
                 bottom: -20%;
+<<<<<<< HEAD
                 grid-template-columns: repeat(3, 1fr);
+=======
+                grid-template-columns: repeat(4, 1fr);
+>>>>>>> origin/wendy
             }
         }
     }
