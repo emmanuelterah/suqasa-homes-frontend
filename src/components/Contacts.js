@@ -48,26 +48,33 @@ const Contacts = () => {
     <div className="contact-page">
       <div className="contact-container">
         <div className="contact-left">
-          <h1>Get in Touch With Us</h1>
-          <p>
-            Reach out to Suqasa, your trusted partner in real estate! Whether you're looking to buy, sell, or invest, our expert team is here to guide you every step of the way. Join us today and let us help you find your dream home or perfect investment opportunity.
-          </p>
+          <div className='contact-left-first'>
+            <h1>Get in Touch With Us</h1>
+            <p>
+              Reach out to Suqasa, your trusted partner in real estate! Whether you're looking to buy, sell, or invest, our expert team is here to guide you every step of the way. Join us today and let us help you find your dream home or perfect investment opportunity.
+            </p>
+          </div>
           <div className="contact-info">
-            <p>
-              <FontAwesomeIcon icon={faLocationPin} className="icon" />
-              Find us at the office
-            </p>
-            <p className="address"></p>
-            <p className="address">234 Ngong Road</p>
-            <p className="address">Nairobi,Kenya</p>
-            <p>
-              <FontAwesomeIcon icon={faPhone} className="icon" />
-              Give us a Call
-            </p>
-            <p className="phone">Suqasa Home</p>
-            <p className="phone">+444 565 6654</p>
-            <p className="phone">suqasaproperties@gmail.com</p>
-            <p className="phone">Mon - Fri, 8:00-22:00</p>
+            <div className='contact-info-part'>
+                <p>
+                  <FontAwesomeIcon icon={faLocationPin} className="icon" />
+                  Find us at the office
+                </p>
+                <p className="address"></p>
+                <p className="address">234 Ngong Road</p>
+                <p className="address">Nairobi,Kenya</p>
+            </div>
+
+            <div className='contact-info-part'>
+                <p>
+                  <FontAwesomeIcon icon={faPhone} className="icon" />
+                  Give us a Call
+                </p>
+                <p className="phone">Suqasa Home</p>
+                <p className="phone">+444 565 6654</p>
+                <p className="phone">suqasaproperties@gmail.com</p>
+                <p className="phone">Mon - Fri, 8:00-22:00</p>
+            </div>
           </div>
         </div>
         <div className="contact-right">
