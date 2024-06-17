@@ -4,7 +4,7 @@ import './About.css';
 import Hero from './Hero'
 import wen from "../Assets/wen-about.jpg";
 import MissionStatement from './MissionStatement';
-import wenn from "../Assets/city4.jpg"
+import wenn from "../Assets/pool.jpg"
 
 const About = () => {
   return (
