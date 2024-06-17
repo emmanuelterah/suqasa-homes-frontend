@@ -1,3 +1,4 @@
+
 import React from 'react'; 
 import {Routes, Route} from 'react-router-dom';
 import Navbar from './components/Navbar';
@@ -15,6 +16,10 @@ import Offer from './components/Offer';
 function App() {
   return (
     <div className="App">
+<<<<<<< HEAD
+=======
+      <Navbar />
+>>>>>>> origin/wendy
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -23,6 +28,10 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
       </Routes>
+<<<<<<< HEAD
+=======
+      <Footer />
+>>>>>>> origin/wendy
     </div>
   );
 }

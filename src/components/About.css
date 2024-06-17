@@ -1,0 +1,129 @@
+
+/* Global styles */
+
+:root {
+  --PrimaryColor: hsl(26, 93%, 50%);
+  --HoverColor: hsl(26, 90%, 42%);
+  --whiteColor: hsl(0, 0%, 100%);
+  --blackColor: hsl(0, 0%, 18%);
+  --textColor: hsl(240, 1%, 48%);
+  --WhiteColorDeam: hsl(0, 0%, 93%);
+  --greyBg: hsl(0, 0%, 96%);
+  --greyText: rgb(190, 190, 190);
+  --inputColor: hsl(330, 12%, 97%);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--greyBg);
+  color: var(--blackColor); /* Updated to black color */
+}
+
+.about-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.about-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background-color: var(--whiteColor);
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.about-content > div {
+  overflow-y: auto;
+  max-height: calc(100vh - 160px); /* Adjusted to account for footer and padding */
+}
+
+.about-div,
+.mission,
+.values,
+.vision {
+  display: flex;
+  flex-wrap: wrap; /* Allows items to wrap to the next line */
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 60px;
+  border: 2px solid #eee; /* Add border */
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.about-div img,
+.mission img,
+.values img,
+.vision img {
+  width: 50%; /* Increased image width */
+  max-width: 500px; /* Increased maximum width */
+  border-radius: 15px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.description-about,
+.description-mission,
+.description-vision {
+  flex: 1;
+  font-size: 1.2rem;
+  text-align: left;
+  padding: 0 20px;
+  color: var(--blackColor); /* Updated to black color */
+}
+
+.subtitle {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: var(--PrimaryColor);
+}
+
+.title {
+  color: var(--PrimaryColor);
+}
+
+.footer {
+  padding: 20px;
+  background-color: var(--greyBg);
+  text-align: center;
+}
+
+/* Media queries for responsiveness */
+@media screen and (max-width: 768px) {
+  .about-content {
+    padding: 40px;
+  }
+
+  .about-div,
+  .mission,
+  .values,
+  .vision {
+    margin-bottom: 40px;
+  }
+
+  .about-div img,
+  .mission img,
+  .values img,
+  .vision img {
+    width: 100%;
+    max-width: none;
+    margin-bottom: 20px;
+  }
+
+  .description-about,
+  .description-mission,
+  .description-vision {
+    font-size: 1rem;
+    padding: 0;
+  }
+
+  .subtitle {
+    font-size: 1.5rem;
+  }
+}

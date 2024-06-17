@@ -4,7 +4,10 @@
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
   transition: .3 ease;
+<<<<<<< HEAD
  
+=======
+>>>>>>> origin/wendy
 } 
 
 :root {
@@ -22,7 +25,10 @@
 
 .App {
   margin: 0 auto;
+<<<<<<< HEAD
   background: rgb(252, 250, 250);
+=======
+>>>>>>> origin/wendy
 }
 
 a {
@@ -94,7 +100,10 @@ li a {
   color: var(--blackColor);
   line-height: 1.5rem;
   padding-bottom: 0.5rem;
+<<<<<<< HEAD
   margin-bottom: 1rem;
+=======
+>>>>>>> origin/wendy
 }
 
 
