@@ -100,7 +100,6 @@ function Home() {
         <div>
           <Recommendation/>
           <Offer/>
-          <Footer/>
         </div>
     </div>
     
