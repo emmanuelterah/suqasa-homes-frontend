@@ -70,12 +70,18 @@ li a {
   outline: none;
   border-radius: 3rem;
   cursor: pointer;
+  transition: ease 0.3s;
 }
 
 
 .btn a {
   color: var(--whiteColor);
   font-weight: 500;
+}
+
+.btn:hover {
+  background: var(--HoverColor);
+  box-shadow: 0 2px 8px 2px rgba(255, 255, 255, 0.966);
 }
 
 
