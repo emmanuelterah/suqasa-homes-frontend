@@ -1,0 +1,57 @@
+// src/components/LeaseExpiryDate.scss
+
+.lease-expiry-date {
+    background-color: #f9f9f9; // Light background for contrast
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    margin: 2rem auto;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+  
+    .expiry-date-button {
+      background-color: #007bff; // Primary button color
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+  
+      &:hover {
+        background-color: #0056b3; // Darker shade on hover
+      }
+  
+      &:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); // Focus ring
+      }
+    }
+  
+    .expiry-date-info {
+      margin-top: 1.5rem;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+      h3 {
+        font-size: 1.25rem;
+        color: #333;
+        margin-bottom: 0.5rem;
+      }
+  
+      p {
+        margin: 0;
+        color: #555;
+  
+        strong {
+          color: #007bff; // Primary color for strong text
+        }
+      }
+    }
+  }
+  

@@ -1,0 +1,53 @@
+// src/components/Header.scss
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #007bff; // Primary color
+    color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+  
+    h1 {
+      font-size: 1.75rem;
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      font-weight: bold;
+    }
+  
+    .header-right {
+      display: flex;
+      align-items: center;
+  
+      .notification-icon {
+        position: relative;
+        margin-left: 1rem;
+        cursor: pointer;
+        
+        svg {
+          font-size: 1.5rem;
+          color: #fff;
+        }
+  
+        &:hover {
+          color: #ffd700; // Gold color on hover
+        }
+  
+        &::after {
+          content: '';
+          position: absolute;
+          top: -5px;
+          right: -5px;
+          width: 10px;
+          height: 10px;
+          background-color: red;
+          border-radius: 50%;
+          border: 2px solid #fff; // Border to create spacing
+        }
+      }
+    }
+  }
+  
