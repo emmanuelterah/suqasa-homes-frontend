@@ -1,8 +1,6 @@
 
-// src/components/RentBalance.js
 import React, { useState } from 'react';
-import './RentBalance.scss'; // Import your SCSS file for styling
-import { fetchRentBalance } from '../api'; // Replace with actual API function
+import './RentBalance.scss'; 
 
 const RentBalance = ({ tenantId }) => {
   const [rentBalance, setRentBalance] = useState(null);
@@ -11,8 +9,12 @@ const RentBalance = ({ tenantId }) => {
   const handleCalculateBalance = async () => {
     setLoading(true);
     try {
-      const response = await fetchRentBalance(tenantId); // Replace with actual API call to fetch rent balance
-      setRentBalance(response.data); // Assuming response.data contains rent balance details
+      const response = await fetch(`http://127.0.0.1:5555/rentbalance/${tenantId}`); 
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      const data = await response.json();
+      setRentBalance(data); 
     } catch (error) {
       console.error('Error fetching rent balance:', error);
     }

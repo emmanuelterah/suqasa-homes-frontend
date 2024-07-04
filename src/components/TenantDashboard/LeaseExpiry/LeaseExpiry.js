@@ -1,8 +1,6 @@
 
-// src/components/LeaseExpiryDate.js
 import React, { useState, useEffect } from 'react';
 import './LeaseExpiryDate.scss'; // Import your SCSS file for styling
-import { fetchLeaseDetails } from '../api'; // Replace with actual API function
 
 const LeaseExpiryDate = ({ tenantId }) => {
   const [expiryDate, setExpiryDate] = useState(null);
@@ -11,8 +9,12 @@ const LeaseExpiryDate = ({ tenantId }) => {
   useEffect(() => {
     const fetchLeaseDetailsData = async () => {
       try {
-        const response = await fetchLeaseDetails(tenantId); // Assuming fetchLeaseDetails fetches lease details
-        setExpiryDate(response.data.expiryDate); // Assuming response.data contains expiry date
+        const response = await fetch(`http://127.0.0.1:5555/leaseagreements/${tenantId}`); 
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        const data = await response.json();
+        setExpiryDate(data.expiryDate); 
       } catch (error) {
         console.error('Error fetching lease details:', error);
       }

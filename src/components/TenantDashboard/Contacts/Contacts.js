@@ -1,10 +1,8 @@
 
-// src/components/Contacts.js
 import React, { useState, useEffect } from 'react';
-import { fetchLandlordContact, submitContactForm } from '../api';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faAddressBook } from '@fortawesome/free-solid-svg-icons'; // Import the Font Awesome icon
-import './Contacts.scss'; // Import your SCSS file for styling
+import { faAddressBook } from '@fortawesome/free-solid-svg-icons'; 
+import './Contacts.scss'; 
 
 const Contacts = () => {
   const [landlordContact, setLandlordContact] = useState({
@@ -22,8 +20,9 @@ const Contacts = () => {
   useEffect(() => {
     const getLandlordContact = async () => {
       try {
-        const response = await fetchLandlordContact(); // Replace with your API call to fetch landlord's contact
-        setLandlordContact(response.data); // Assuming response.data contains the landlord's contact info
+        const response = await fetch('http://127.0.0.1:5555/landlordContact'); // Update URL if necessary
+        const data = await response.json();
+        setLandlordContact(data);
       } catch (error) {
         console.error('Error fetching landlord contact:', error);
       }
@@ -40,9 +39,19 @@ const Contacts = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await submitContactForm(contactForm); // Replace with your API call to submit contact form
-      alert('Contact form submitted successfully');
-      setContactForm({ name: '', email: '', message: '' }); // Reset form fields after submission
+      const response = await fetch('http://127.0.0.1:5555/contactForm', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(contactForm)
+      });
+      if (response.ok) {
+        alert('Contact form submitted successfully');
+        setContactForm({ name: '', email: '', message: '' });
+      } else {
+        alert('Error submitting contact form');
+      }
     } catch (error) {
       alert('Error submitting contact form');
       console.error('Error:', error);

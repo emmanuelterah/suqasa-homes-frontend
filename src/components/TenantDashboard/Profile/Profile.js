@@ -1,9 +1,7 @@
 
-// src/components/Profile.js
 import React, { useState, useEffect } from 'react';
-import { fetchProfile, updateProfile } from '../api';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUser } from '@fortawesome/free-solid-svg-icons'; // Import the Font Awesome icon
+import { faUser } from '@fortawesome/free-solid-svg-icons';
 import './Profile.scss'; // Import your SCSS file for styling
 
 const Profile = () => {
@@ -18,8 +16,12 @@ const Profile = () => {
   useEffect(() => {
     const getProfileData = async () => {
       try {
-        const response = await fetchProfile(); // Assuming fetchProfile fetches the tenant's profile
-        setProfile(response.data); // Assuming response.data contains the profile details
+        const response = await fetch('http://127.0.0.1:5555/profile'); // Replace with your actual API endpoint
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        const data = await response.json();
+        setProfile(data);
       } catch (error) {
         console.error('Error fetching profile:', error);
       }
@@ -36,8 +38,14 @@ const Profile = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await updateProfile(profile); // Assuming updateProfile updates the tenant's profile
-      if (response.status === 200) {
+      const response = await fetch('http://127.0.0.1:5555/profile', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(profile),
+      });
+      if (response.ok) {
         setEditing(false);
         alert('Profile updated successfully');
       } else {

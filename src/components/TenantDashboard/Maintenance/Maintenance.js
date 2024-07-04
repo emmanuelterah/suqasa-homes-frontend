@@ -1,7 +1,5 @@
 
-// src/components/Maintenance.js
 import React, { useEffect, useState } from 'react';
-import { fetchMaintenanceRequests, createMaintenanceRequest } from '../api'; // Assuming these API functions are available
 import './Maintenance.scss'; // Import your SCSS file for styling
 
 const Maintenance = () => {
@@ -15,8 +13,16 @@ const Maintenance = () => {
 
   useEffect(() => {
     const getRequests = async () => {
-      const response = await fetchMaintenanceRequests();
-      setRequests(response.data);
+      try {
+        const response = await fetch('http://127.0.0.1:5555/maintenance'); // Replace with your actual API endpoint
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        const data = await response.json();
+        setRequests(data);
+      } catch (error) {
+        console.error('Error fetching maintenance requests:', error);
+      }
     };
     getRequests();
   }, []);
@@ -30,15 +36,27 @@ const Maintenance = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const response = await createMaintenanceRequest(form);
-    if (response.status === 201) {
-      setRequests([...requests, response.data]);
+    try {
+      const response = await fetch('http://127.0.0.1:5555/maintenance', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(form)
+      });
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      const data = await response.json();
+      setRequests([...requests, data]);
       setForm({
         tenant: '',
         description: '',
         status: 'Pending',
         date: new Date().toISOString().split('T')[0]
       });
+    } catch (error) {
+      console.error('Error creating maintenance request:', error);
     }
   };
 

@@ -1,7 +1,5 @@
 
-// src/components/Invoice.js
 import React, { useState, useEffect } from 'react';
-import { fetchInvoices } from '../api'; // Replace with actual API function
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFileInvoice } from '@fortawesome/free-solid-svg-icons'; // Import the Font Awesome icon
 import './Invoice.scss'; // Import your SCSS file for styling
@@ -12,8 +10,9 @@ const Invoice = () => {
   useEffect(() => {
     const getInvoices = async () => {
       try {
-        const response = await fetchInvoices(); // Replace with your API call to fetch invoices
-        setInvoices(response.data); // Assuming response.data contains an array of invoices
+        const response = await fetch('http://127.0.0.1:5555/invoices'); // Replace with your actual API endpoint
+        const data = await response.json();
+        setInvoices(data); // Assuming response contains an array of invoices
       } catch (error) {
         console.error('Error fetching invoices:', error);
       }

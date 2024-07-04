@@ -12,6 +12,7 @@ import Footer from './components/Footer';
 import './App.css';
 import Recommendation from './components/Recommendation';
 import Offer from './components/Offer';
+import TenantDashboard from './components/TenantDashboard/TenantDashboard.js/TenantDashboard';
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
         <Route path="/contact" element={<Contacts />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/tenantdashboard" element={<TenantDashboard/>} />
       </Routes>
       <Footer />
     </div>
