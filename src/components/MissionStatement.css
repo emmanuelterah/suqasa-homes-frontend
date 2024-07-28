@@ -15,7 +15,6 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 120px;
     margin: 4rem 6rem;
     justify-content: center;
     background-color: var(--greyText);
@@ -23,7 +22,6 @@
 }
 
 .mission {
-    width: 49%;
     font-size: 1.3rem;
 }
 
@@ -34,7 +32,6 @@
 }
 
 .vision {
-    width: 49%;
     font-size: 1.3rem;
 }
 
@@ -44,7 +41,7 @@
     text-align: center;
 }
 
-@media screen and (max-width: 850px) {
+@media screen and (max-width: 840px) {
     .mission-statement {
         display: flex;
         flex-direction: column-reverse;

@@ -30,8 +30,7 @@ body {
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
   border: transparent;
   width: 100%;
-  margin-left: 2%;
-  margin-right: 2%;
+  margin: 0 auto;
   height: 80%;
 }
 
@@ -43,13 +42,13 @@ body {
 .contact-left {
   background-color: #f9f9f9;
   border-right: 1px solid #ddd;
-  width: 60%;
+  /* width: 60%; */
 }
 
 .contact-left-first h1 {
   font-size: 2.5rem;
   color: #333;
-  margin-bottom: 3%;
+  margin-bottom: 5%;
   margin: 0 auto;
   text-align: center;
   align-items: center;
@@ -57,6 +56,8 @@ body {
 }
 
 .contact-left-first p {
+  display: flex;
+  flex-wrap: wrap;
   margin-top: 5%;
   font-size: 18px;
   color: #555;
@@ -65,7 +66,7 @@ body {
 .contact-info {
   display: flex;
   align-items: center;
-  margin-top: 7%;
+  margin-top: 10%;
   bottom: 0;
 }
 
@@ -80,6 +81,7 @@ body {
 
 .contact-info p {
   margin: 0.5rem 0;
+  
 }
 
 .icon {
@@ -97,6 +99,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  width: 100%;
 }
 
 .details-container {
@@ -192,6 +195,54 @@ body {
   }
 
   .details-container, .contact-form {
-    width: 90%;
+    width: 100%;
   }
+
+  .contact-form button {
+    display: flex;
+    background: #ff9800;
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.3s, transform 0.3s;
+    font-size: 1rem;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    align-items: center;
+    width: 100%;
+    margin-top: 40px;
+    gap: 40px;
+
+  }
+
+  .contact-info-part {
+    display: flex;
+    padding: 2%;
+    margin-top: 2%;
+    margin: 0 auto;
+  }
+
+  .contact-left-first {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 auto;
+    margin-top: 5%;
+    width: 100%;
+    font-size: 18px;
+    color: #555;
+    
+  }
+
+  .contact-left-first p {
+    margin-top: 40px;
+  }
+
 }

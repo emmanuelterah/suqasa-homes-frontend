@@ -72,7 +72,7 @@ const Contacts = () => {
                 </p>
                 <p className="phone">Suqasa Home</p>
                 <p className="phone">+444 565 6654</p>
-                <p className="phone">suqasaproperties@gmail.com</p>
+                <p className="phone">suqasa@gmail.com</p>
                 <p className="phone">Mon - Fri, 8:00-22:00</p>
             </div>
           </div>
