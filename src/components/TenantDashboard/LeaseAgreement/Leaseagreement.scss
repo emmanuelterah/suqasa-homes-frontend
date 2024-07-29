@@ -1,40 +1,26 @@
-// src/components/LeaseAgreement.scss
 
 .lease-agreement {
-  background-color: #f9f9f9; // Light background for contrast
+  background: #f9f9f9;
+  border: 1px solid #ddd;
   border-radius: 8px;
-  padding: 2rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  max-width: 600px;
-  margin: 2rem auto;
-  font-family: 'Arial', sans-serif;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 
   h2 {
-    font-size: 1.75rem;
+    font-size: 24px;
+    margin-bottom: 20px;
     color: #333;
-    margin-bottom: 1.5rem;
-    text-align: center;
-  }
-
-  .lease-details {
-    background-color: #fff;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 1rem;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    
-    p {
-      margin: 0.5rem 0;
-      color: #555;
-
-      strong {
-        color: #007bff; // Primary color for strong text
-      }
-    }
   }
 
   p {
-    text-align: center;
-    color: #666;
+    margin: 10px 0;
+    font-size: 18px;
+    color: #555;
+
+    strong {
+      font-weight: bold;
+      color: #000;
+    }
   }
 }

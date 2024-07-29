@@ -1,40 +1,46 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+import './Leaseagreement.scss';
 
-const LeaseAgreement = () => {
+const LeaseAgreement = ({ leaseAgreementId }) => {
   const [leaseAgreement, setLeaseAgreement] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    const getLeaseAgreement = async () => {
-      try {
-        const response = await fetch('http://127.0.0.1:5555/leaseagreements'); // Replace with your actual API endpoint
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        const data = await response.json();
-        setLeaseAgreement(data); // Assuming response contains lease agreement details
-      } catch (error) {
-        console.error('Error fetching lease agreement:', error);
-      }
-    };
+    axios.get(`http://localhost:3000/leaseAgreement/${leaseAgreementId}`)
+      .then(response => {
+        setLeaseAgreement(response.data);
+        setLoading(false);
+      })
+      .catch(error => {
+        setError('There was an error fetching the lease agreement data!');
+        setLoading(false);
+      });
+  }, [leaseAgreementId]);
 
-    getLeaseAgreement();
-  }, []);
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
+
+  if (!leaseAgreement) {
+    return <div>No Lease Agreement found</div>;
+  }
 
   return (
     <div className="lease-agreement">
       <h2>Lease Agreement</h2>
-      {leaseAgreement ? (
-        <div className="lease-details">
-          <p><strong>Start Date:</strong> {leaseAgreement.startdate}</p>
-          <p><strong>End Date:</strong> {leaseAgreement.enddate}</p>
-          <p><strong>Rent Amount:</strong> ${leaseAgreement.rentamount}</p>
-          <p><strong>Tenant Username:</strong> {leaseAgreement.username}</p>
-          <p><strong>Tenant Role:</strong> {leaseAgreement.role}</p>
-        </div>
-      ) : (
-        <p>Loading lease agreement...</p>
-      )}
+      <p><strong>Tenant Name:</strong> {leaseAgreement.username}</p>
+      <p><strong>Role:</strong> {leaseAgreement.role}</p>
+      <p><strong>Start Date:</strong> {new Date(leaseAgreement.startdate).toLocaleDateString()}</p>
+      <p><strong>End Date:</strong> {new Date(leaseAgreement.enddate).toLocaleDateString()}</p>
+      <p><strong>Rent Amount:</strong> ${leaseAgreement.rentamount}</p>
+      <p><strong>Property ID:</strong> {leaseAgreement.property_id}</p>
     </div>
   );
 };

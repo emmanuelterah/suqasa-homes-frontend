@@ -26,7 +26,7 @@ function Properties() {
       setLoading(true);
       try {
         const response = await fetch(
-          "https://suqasa-backend.onrender.com/properties"
+          "http://127.0.0.1:5555/properties"
         );
         const data = await response.json();
         setAddress(data.map(property => property.address).filter((v, i, a) => a.indexOf(v) === i));
@@ -34,6 +34,7 @@ function Properties() {
         setFilteredProperties(data); // Display all properties initially
         setLoading(false);
       } catch (error) {
+       console.error("Error fetching properties",error)
         setError("Error fetching data. Please try again later.");
         setLoading(false);
       }

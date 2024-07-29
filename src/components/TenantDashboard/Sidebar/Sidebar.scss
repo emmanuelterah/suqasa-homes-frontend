@@ -1,32 +1,31 @@
 
+// src/components/Sidebar.scss
 .sidebar {
-  width: 200px; /* Adjust width as needed */
-  background-color: #007bff;
-  color: #fff;
-  padding: 1rem;
-  height: 100%; /* Make sidebar full height */
+  width: 200px;
+  background-color: #f8f9fa;
+  padding: 20px;
   position: fixed;
-  top: 0;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  height: 100%;
+  overflow-y: auto;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+
+  a {
+    display: block;
+    padding: 10px;
+    color: #333;
+    text-decoration: none;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+
+    &:hover, &.active {
+      background-color: #007bff;
+      color: #fff;
+    }
+  }
 }
 
-.sidebar a {
-  text-decoration: none;
-  color: #fff;
-  padding: 0.5rem 1rem;
-  margin: 0.5rem 0;
-  border-radius: 5px;
-  transition: background-color 0.3s ease;
+.content-container {
+  margin-left: 220px; // Adjust this value based on your sidebar width
+  padding: 20px;
 }
-
-.sidebar a:hover {
-  background-color: #0056b3;
-}
-
-.sidebar a.active {
-  font-weight: bold;
-}
-

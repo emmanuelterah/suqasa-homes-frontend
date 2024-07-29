@@ -18,19 +18,13 @@ const Sidebar = () => {
       <Link to="/pay-rent" className={location.pathname === '/pay-rent' ? 'active' : ''}>
         Pay Rent
       </Link>
-      <Link
-        to="/maintenance"
-        className={location.pathname === '/maintenance' ? 'active' : ''}
-      >
+      <Link to="/maintenance" className={location.pathname === '/maintenance' ? 'active' : ''}>
         Maintenance Requests
       </Link>
       <Link to="/invoices" className={location.pathname === '/invoices' ? 'active' : ''}>
         Invoices
       </Link>
-      <Link
-        to="/lease-agreement"
-        className={location.pathname === '/lease-agreement' ? 'active' : ''}
-      >
+      <Link to="/lease-agreement" className={location.pathname === '/lease-agreement' ? 'active' : ''}>
         Lease Agreement
       </Link>
       <Link to="/contacts" className={location.pathname === '/contacts' ? 'active' : ''}>
