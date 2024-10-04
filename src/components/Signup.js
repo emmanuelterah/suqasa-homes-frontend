@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+import Hero from './Hero';
+import signup from "../Assets/sign-up.jpg"
+
 
 function Signup() {
   const [formData, setFormData] = useState({
@@ -53,6 +56,13 @@ function Signup() {
   };
 
   return (
+    <>
+      <Hero 
+      cName="hero-contact"
+      heroImg={signup}
+      title="Sign-Up"
+      btnClass="hide"
+      />
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
       {step === 1 && (
         <form onSubmit={handleSignup} style={{ border: '1px solid #ccc', padding: '20px', borderRadius: '5px', backgroundColor: '#f9f9f9', boxShadow: '0 0 10px rgba(0, 0, 0, 0.1)', maxWidth: '400px' }}>
@@ -88,6 +98,7 @@ function Signup() {
 
       {message && <p style={{ textAlign: 'center', marginTop: '20px', color: 'red' }}>{message}</p>}
     </div>
+    </>
   );
 }
 
