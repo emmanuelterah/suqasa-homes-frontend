@@ -1,70 +1,76 @@
-# Getting Started with Create React App
+# Suqasa Homes Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A Next.js 16 + TypeScript monorepo with two separately deployed apps and shared packages.
 
-## Available Scripts
+| Workspace             | What it is                                                            | Port |
+| --------------------- | --------------------------------------------------------------------- | ---- |
+| `apps/landing`        | Public marketing site: home, about, property search with map, contact | 3000 |
+| `apps/portal`         | In-house operations portal for tenants, landlords and admins          | 3001 |
+| `packages/api-client` | Typed client for the FastAPI backend, one class per resource          | –    |
+| `packages/types`      | API contracts and enum constants shared by everything                 | –    |
+| `packages/ui`         | Design tokens, the self-hosted Poppins font, reusable components      | –    |
+| `packages/utils`      | Formatting helpers (currency, dates, labels)                          | –    |
 
-In the project directory, you can run:
+## Running
 
-### `npm start`
+Start the backend first (it creates the shared `suqasa` Docker network), then:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+cp .env.example .env
+docker compose up -d --build        # landing on :3000, portal on :3001
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+For hot reload without Docker:
 
-### `npm test`
+```bash
+npm install
+API_INTERNAL_URL=http://localhost:8000 npm run dev:landing
+API_INTERNAL_URL=http://localhost:8000 npm run dev:portal
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Checks
 
-### `npm run build`
+```bash
+npm run check   # typecheck, ESLint, 100-char/no-comment style check, Prettier
+npm run build
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+ESLint enforces a 100 character line limit and rejects any comment that is not a JSDoc
+docstring; `scripts/check-style.mjs` applies the same rules to CSS and JSON.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Where things live
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Every component has its own folder with its `.tsx`, its `.module.css` and an `index.ts`, so
+a broken component is always fixed in one place.
 
-### `npm run eject`
+```
+apps/landing/src/
+  app/           routes only: they compose components and load data
+  components/    SiteHeader, PropertyCard, PropertyMap, ContactForm, …
+  actions/       server actions (contact form)
+  content/       static copy (company details, featured areas)
+  lib/           server-only API access, env, query-string parsing
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+apps/portal/src/
+  app/           routes only, including the /api/v1 proxy route
+  features/      one folder per domain: auth, dashboard, properties, leases,
+                 payments, maintenance, staff, users, profile
+                 each with components/<Component>/…
+  hooks/         useResource (loading data), useSubmit (actions)
+  lib/           browser API client, safe redirects, form helpers
+  server/        server-only code: the API proxy and env
+  proxy.ts       per-request CSP nonce and the signed-out redirect
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Security model
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- The browser never talks to the API directly. The portal's `/api/v1/*` route forwards
+  allowlisted paths and headers to the API, so session cookies are first-party,
+  `HttpOnly` and invisible to JavaScript. The landing site calls the API only from the
+  server.
+- Strict security headers on both apps; the portal uses a nonce-based
+  `Content-Security-Policy` generated per request.
+- Login redirects only accept `/dashboard…` paths, which prevents open redirects.
+- Landlord-supplied image URLs render only if they are `https`, without a referrer, and
+  never go through the Next.js image optimiser.
+- Role checks in the UI are for usability; the API enforces every permission.

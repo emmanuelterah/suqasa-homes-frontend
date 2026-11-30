@@ -1,0 +1,15 @@
+.empty {
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-muted);
+}
+
+.title {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.body {
+  margin-top: var(--space-2);
+  font-size: 0.9rem;
+}

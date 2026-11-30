@@ -1,0 +1,60 @@
+:root {
+  --color-primary: hsl(26, 93%, 50%);
+  --color-primary-hover: hsl(26, 90%, 42%);
+  --color-primary-soft: hsl(26, 100%, 95%);
+  --color-white: hsl(0, 0%, 100%);
+  --color-ink: hsl(0, 0%, 18%);
+  --color-text: hsl(240, 2%, 37%);
+  --color-muted: hsl(0, 0%, 55%);
+  --color-border: hsl(0, 0%, 88%);
+  --color-surface: hsl(0, 0%, 100%);
+  --color-background: hsl(0, 0%, 97%);
+  --color-input: hsl(330, 12%, 97%);
+  --color-success: hsl(145, 63%, 32%);
+  --color-success-soft: hsl(145, 60%, 93%);
+  --color-danger: hsl(0, 72%, 45%);
+  --color-danger-soft: hsl(0, 85%, 96%);
+  --color-info: hsl(212, 80%, 42%);
+  --color-info-soft: hsl(212, 90%, 95%);
+  --radius-small: 0.375rem;
+  --radius-medium: 0.75rem;
+  --radius-pill: 3rem;
+  --shadow-card: 0 2px 8px 2px hsla(0, 0%, 70%, 0.25);
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-background);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

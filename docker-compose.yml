@@ -1,0 +1,35 @@
+name: suqasa-frontend
+
+services:
+  landing:
+    build:
+      context: .
+      target: runtime
+      args:
+        APP: landing
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORTAL_URL: ${PORTAL_PUBLIC_URL}
+    ports:
+      - '127.0.0.1:3000:3000'
+    networks:
+      - suqasa
+
+  portal:
+    build:
+      context: .
+      target: runtime
+      args:
+        APP: portal
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - '127.0.0.1:3001:3000'
+    networks:
+      - suqasa
+
+networks:
+  suqasa:
+    name: suqasa
+    external: true

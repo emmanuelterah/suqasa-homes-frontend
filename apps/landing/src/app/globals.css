@@ -1,0 +1,11 @@
+@import '@suqasa/ui/styles/tokens.css';
+
+body {
+  font-family: var(--font-poppins), var(--font-body);
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem var(--space-6);
+}

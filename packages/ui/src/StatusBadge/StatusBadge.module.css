@@ -1,0 +1,20 @@
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-hover);
+}
+
+.positive {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.negative {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
