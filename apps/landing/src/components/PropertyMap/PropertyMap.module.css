@@ -1,0 +1,12 @@
+.container {
+  height: 380px;
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background: var(--color-border);
+}
+
+.map {
+  height: 100%;
+  width: 100%;
+}
