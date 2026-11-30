@@ -1,0 +1,32 @@
+.hero {
+  position: relative;
+  height: 60vh;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  filter: brightness(35%);
+}
+
+.text {
+  position: relative;
+  text-align: center;
+  color: var(--color-white);
+  padding: 0 var(--space-6);
+}
+
+.title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-top: var(--space-3);
+  font-size: 1.1rem;
+  max-width: 40rem;
+}
