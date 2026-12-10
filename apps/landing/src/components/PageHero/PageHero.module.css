@@ -1,7 +1,7 @@
 .hero {
+  background: hsl(0, 0%, 15%);
   position: relative;
-  height: 60vh;
-  min-height: 320px;
+  height: clamp(18rem, 55vh, 32rem);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,7 +17,7 @@
   position: relative;
   text-align: center;
   color: var(--color-white);
-  padding: 0 var(--space-6);
+  padding: 0 var(--page-gutter);
 }
 
 .title {

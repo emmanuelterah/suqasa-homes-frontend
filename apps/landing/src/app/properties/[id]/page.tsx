@@ -6,7 +6,6 @@ import { cache } from 'react';
 
 import { PropertyDetails } from '@/components/PropertyDetails';
 import { serverApi } from '@/lib/api';
-import { portalUrl } from '@/lib/env';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const NOT_FOUND_STATUS = 404;
@@ -52,5 +51,5 @@ export async function generateMetadata({ params }: PropertyPageProps): Promise<M
  */
 export default async function PropertyPage({ params }: PropertyPageProps) {
   const listing = await loadListing((await params).id);
-  return <PropertyDetails listing={listing} portalUrl={portalUrl()} />;
+  return <PropertyDetails listing={listing} />;
 }

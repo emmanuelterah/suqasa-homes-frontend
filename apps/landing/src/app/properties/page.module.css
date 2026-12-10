@@ -1,7 +1,7 @@
 .layout {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 3rem var(--space-6) 4rem;
+  padding: calc(var(--section-space) * 0.75) var(--page-gutter) var(--section-space);
   display: flex;
   flex-direction: column;
   gap: var(--space-8);

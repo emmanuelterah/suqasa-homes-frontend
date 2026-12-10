@@ -3,6 +3,7 @@ import type { PropertyPage } from '@suqasa/types';
 import { Alert } from '@suqasa/ui';
 import type { Metadata } from 'next';
 
+import { IMAGES } from '@/assets/images';
 import { PageHero } from '@/components/PageHero';
 import { PropertyGrid } from '@/components/PropertyGrid';
 import { PropertyMap, toMapPins } from '@/components/PropertyMap';
@@ -43,7 +44,7 @@ export default async function PropertiesPage({ searchParams }: PropertiesPagePro
   const { page, error } = await loadResults(search);
   return (
     <>
-      <PageHero title="Properties" image="/images/properties-hero.jpg" />
+      <PageHero title="Properties" image={IMAGES.propertiesHero} />
       <div className={styles.layout}>
         <PropertySearchForm initial={search} />
         {error ? <Alert tone="error">{error}</Alert> : null}

@@ -1,7 +1,7 @@
 .section {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 4rem var(--space-6);
+  padding: var(--section-space) var(--page-gutter);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: var(--space-8);
@@ -25,7 +25,7 @@
 .imageWrap {
   position: relative;
   min-height: 340px;
-  border-radius: var(--radius-medium);
+  border-radius: var(--radius-card);
   overflow: hidden;
 }
 

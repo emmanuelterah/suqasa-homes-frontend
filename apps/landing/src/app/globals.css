@@ -1,11 +1,132 @@
 @import '@suqasa/ui/styles/tokens.css';
 
+:root {
+  --color-brand: hsl(26, 93%, 50%);
+  --color-primary: hsl(24, 90%, 38%);
+  --color-primary-hover: hsl(24, 90%, 32%);
+  --color-primary-soft: hsl(26, 100%, 95%);
+  --color-muted: hsl(0, 0%, 45%);
+  --color-separator: hsla(0, 0%, 0%, 0.08);
+  --color-focus: var(--color-primary);
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px hsla(0, 0%, 0%, 0.05), 0 4px 16px -4px hsla(0, 0%, 0%, 0.08);
+  --shadow-card-hover: 0 2px 4px hsla(0, 0%, 0%, 0.06), 0 18px 40px -12px hsla(0, 0%, 0%, 0.22);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-medium: 320ms;
+  --control-height: 3rem;
+  --header-height: 4.5rem;
+  --page-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-space: clamp(3rem, 4rem + 2vh - 1vw, 5rem);
+}
+
+@media (min-width: 900px) {
+  html {
+    font-size: clamp(87.5%, min(50% + 0.9vh, 62.5% + 0.42vw), 100%);
+  }
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   font-family: var(--font-poppins), var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
 }
 
 .page {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 4rem var(--space-6);
+  padding: var(--section-space) var(--page-gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 2000;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+}
+
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

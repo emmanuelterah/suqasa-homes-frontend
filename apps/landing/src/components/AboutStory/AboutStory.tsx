@@ -1,5 +1,7 @@
 import Image from 'next/image';
 
+import { IMAGES } from '@/assets/images';
+
 import styles from './AboutStory.module.css';
 
 /**
@@ -24,7 +26,8 @@ export function AboutStory() {
       </div>
       <div className={styles.imageWrap}>
         <Image
-          src="/images/pool.jpg"
+          src={IMAGES.pool}
+          placeholder="blur"
           alt="A residential pool at a Suqasa property"
           fill
           sizes="(max-width: 900px) 100vw, 50vw"

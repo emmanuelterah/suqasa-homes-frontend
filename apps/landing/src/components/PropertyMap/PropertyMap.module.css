@@ -1,6 +1,9 @@
 .container {
-  height: 380px;
-  border-radius: var(--radius-medium);
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  height: clamp(16rem, 45vh, 24rem);
+  border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow: var(--shadow-card);
   background: var(--color-border);

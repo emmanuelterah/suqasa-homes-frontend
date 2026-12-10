@@ -1,7 +1,11 @@
+import type { StaticImageData } from 'next/image';
+
+import { IMAGES } from '@/assets/images';
+
 /** A featured neighbourhood on the home page. */
 export interface FeaturedArea {
   id: string;
-  image: string;
+  image: StaticImageData;
   title: string;
   city: string;
 }
@@ -9,7 +13,7 @@ export interface FeaturedArea {
 /** A highlighted rental offer on the home page. */
 export interface FeaturedOffer {
   id: string;
-  image: string;
+  image: StaticImageData;
   title: string;
   city: string;
   rent: number;
@@ -19,17 +23,17 @@ export interface FeaturedOffer {
 
 /** Neighbourhoods promoted on the home page. */
 export const FEATURED_AREAS: FeaturedArea[] = [
-  { id: 'nakuru', image: '/images/nairobi1.jpg', title: 'Lake Nakuru', city: 'Nakuru' },
-  { id: 'nairobi', image: '/images/city1.jpg', title: 'Green city in the sun', city: 'Nairobi' },
-  { id: 'nyeri', image: '/images/city2.jpg', title: 'Leafy suburbs', city: 'Nyeri' },
-  { id: 'uptown', image: '/images/city3.jpg', title: 'Uptown markets', city: 'Nairobi' },
+  { id: 'nakuru', image: IMAGES.nairobi1, title: 'Lake Nakuru', city: 'Nakuru' },
+  { id: 'nairobi', image: IMAGES.city1, title: 'Green city in the sun', city: 'Nairobi' },
+  { id: 'nyeri', image: IMAGES.city2, title: 'Leafy suburbs', city: 'Nyeri' },
+  { id: 'uptown', image: IMAGES.city3, title: 'Uptown markets', city: 'Nairobi' },
 ];
 
 /** Offers promoted on the home page. */
 export const FEATURED_OFFERS: FeaturedOffer[] = [
   {
     id: 'kilimani',
-    image: '/images/city4.jpg',
+    image: IMAGES.city4,
     title: 'Kilimani apartment',
     city: 'Nairobi',
     rent: 55000,
@@ -38,7 +42,7 @@ export const FEATURED_OFFERS: FeaturedOffer[] = [
   },
   {
     id: 'westlands',
-    image: '/images/city1.jpg',
+    image: IMAGES.city1,
     title: 'Westlands studio',
     city: 'Nairobi',
     rent: 28000,
@@ -47,7 +51,7 @@ export const FEATURED_OFFERS: FeaturedOffer[] = [
   },
   {
     id: 'milimani',
-    image: '/images/city2.jpg',
+    image: IMAGES.city2,
     title: 'Milimani family home',
     city: 'Nakuru',
     rent: 65000,

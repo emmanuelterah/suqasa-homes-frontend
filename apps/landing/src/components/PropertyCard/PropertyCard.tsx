@@ -2,11 +2,14 @@ import type { PropertySummary } from '@suqasa/types';
 import { RemoteImage, StatusBadge } from '@suqasa/ui';
 import { formatKsh, humanise } from '@suqasa/utils';
 import Link from 'next/link';
+import { HiArrowRight } from 'react-icons/hi2';
 import { MdBathtub, MdKingBed, MdLocationOn } from 'react-icons/md';
+
+import { IMAGES } from '@/assets/images';
 
 import styles from './PropertyCard.module.css';
 
-const FALLBACK_IMAGE = '/images/properties-hero.jpg';
+const FALLBACK_IMAGE = IMAGES.propertiesHero.src;
 
 /** Props for {@link PropertyCard}. */
 export interface PropertyCardProps {
@@ -14,7 +17,8 @@ export interface PropertyCardProps {
 }
 
 /**
- * Summary card for one listing, linking to its detail page.
+ * Summary card for one listing. Its "View details" link stretches over the
+ * whole card so any part of it opens the listing.
  * @param props The listing.
  * @returns The card.
  */
@@ -24,21 +28,22 @@ export function PropertyCard({ listing }: PropertyCardProps) {
       <div className={styles.imageWrap}>
         <RemoteImage
           src={listing.images[0]?.url}
-          alt={listing.title}
+          alt=""
           fallbackSrc={FALLBACK_IMAGE}
+          className={styles.image}
         />
+        <span className={styles.status}>
+          <StatusBadge status={listing.status} />
+        </span>
       </div>
       <div className={styles.body}>
-        <div className={styles.row}>
-          <p className={styles.price}>
-            {formatKsh(listing.monthly_rent)}
-            <span className={styles.period}> / month</span>
-          </p>
-          <StatusBadge status={listing.status} />
-        </div>
+        <p className={styles.type}>{humanise(listing.property_type)}</p>
         <h3 className={styles.title}>{listing.title}</h3>
         <p className={styles.location}>
-          <MdLocationOn aria-hidden="true" /> {listing.address_line}, {listing.city}
+          <MdLocationOn aria-hidden="true" />
+          <span>
+            {listing.address_line}, {listing.city}
+          </span>
         </p>
         <ul className={styles.facts}>
           <li>
@@ -47,11 +52,18 @@ export function PropertyCard({ listing }: PropertyCardProps) {
           <li>
             <MdBathtub aria-hidden="true" /> {listing.bathrooms} bath
           </li>
-          <li>{humanise(listing.property_type)}</li>
         </ul>
-        <Link href={`/properties/${listing.id}`} className={styles.link}>
-          View details
-        </Link>
+        <div className={styles.footer}>
+          <p className={styles.price}>
+            {formatKsh(listing.monthly_rent)}
+            <span className={styles.period}>per month</span>
+          </p>
+          <Link href={`/properties/${listing.id}`} className={styles.link}>
+            <span className="visually-hidden">{listing.title}: </span>
+            View details
+            <HiArrowRight aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </article>
   );
