@@ -25,11 +25,19 @@ export const metadata: Metadata = {
  */
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={poppins.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={poppins.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <SiteHeader links={NAV_LINKS} />
         <ViewTransition>
-          <main>{children}</main>
+          <main id="main">{children}</main>
         </ViewTransition>
         <SiteFooter />
       </body>
