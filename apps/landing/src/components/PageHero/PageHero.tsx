@@ -17,7 +17,7 @@ export interface PageHeroProps {
  */
 export function PageHero({ title, image, subtitle }: PageHeroProps) {
   return (
-    <section className={styles.hero}>
+    <section className={styles.hero} data-hero="">
       <Image
         src={image}
         alt=""
