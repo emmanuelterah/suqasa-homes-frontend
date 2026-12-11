@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <>
       <HomeHero>
-        <PropertySearchForm />
+        <PropertySearchForm variant="hero" />
       </HomeHero>
       <FeaturedAreas areas={FEATURED_AREAS} />
       <FeaturedOffers offers={FEATURED_OFFERS} />

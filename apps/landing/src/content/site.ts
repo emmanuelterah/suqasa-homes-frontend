@@ -28,3 +28,14 @@ export const HELPFUL_LINKS: NavLink[] = [
   { href: '/contact', label: 'Support' },
   { href: '/about', label: 'Our mission' },
 ];
+
+/** Cities people search most, offered as quick picks in search and the footer. */
+export const POPULAR_CITIES = [
+  'Nairobi',
+  'Mombasa',
+  'Kisumu',
+  'Nakuru',
+  'Eldoret',
+  'Nyeri',
+  'Thika',
+] as const;
