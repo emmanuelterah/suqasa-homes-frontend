@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 
+import { IMAGES } from '@/assets/images';
+
 import styles from './HomeHero.module.css';
 
 /** Props for {@link HomeHero}. */
@@ -17,7 +19,8 @@ export function HomeHero({ children }: HomeHeroProps) {
   return (
     <section className={styles.hero}>
       <Image
-        src="/images/home-hero.jpg"
+        src={IMAGES.homeHero}
+        placeholder="blur"
         alt=""
         fill
         priority

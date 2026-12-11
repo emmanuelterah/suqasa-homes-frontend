@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { AboutStory } from '@/components/AboutStory';
 import { MissionStatement } from '@/components/MissionStatement';
+import { IMAGES } from '@/assets/images';
 import { PageHero } from '@/components/PageHero';
 
 export const metadata: Metadata = { title: 'About' };
@@ -13,7 +14,7 @@ export const metadata: Metadata = { title: 'About' };
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="About" image="/images/about-hero.jpg" />
+      <PageHero title="About" image={IMAGES.aboutHero} />
       <AboutStory />
       <MissionStatement />
     </>

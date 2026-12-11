@@ -4,9 +4,11 @@ import { formatKsh, humanise } from '@suqasa/utils';
 import Link from 'next/link';
 import { MdBathtub, MdKingBed, MdLocationOn } from 'react-icons/md';
 
+import { IMAGES } from '@/assets/images';
+
 import styles from './PropertyCard.module.css';
 
-const FALLBACK_IMAGE = '/images/properties-hero.jpg';
+const FALLBACK_IMAGE = IMAGES.propertiesHero.src;
 
 /** Props for {@link PropertyCard}. */
 export interface PropertyCardProps {

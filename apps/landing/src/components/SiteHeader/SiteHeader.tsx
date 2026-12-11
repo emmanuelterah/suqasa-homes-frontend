@@ -15,15 +15,14 @@ const SCROLL_THRESHOLD = 10;
 /** Props for {@link SiteHeader}. */
 export interface SiteHeaderProps {
   links: NavLink[];
-  portalUrl: string;
 }
 
 /**
  * Fixed site header that gains a background on scroll and collapses on mobile.
- * @param props Navigation links and the portal URL for sign-in buttons.
+ * @param props Navigation links.
  * @returns The header.
  */
-export function SiteHeader({ links, portalUrl }: SiteHeaderProps) {
+export function SiteHeader({ links }: SiteHeaderProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -73,10 +72,10 @@ export function SiteHeader({ links, portalUrl }: SiteHeaderProps) {
           ))}
         </ul>
         <div className={styles.actions}>
-          <a href={`${portalUrl}/register`} className={styles.primaryAction}>
+          <a href="/register" className={styles.primaryAction}>
             Sign up
           </a>
-          <a href={`${portalUrl}/login`} className={styles.secondaryAction}>
+          <a href="/login" className={styles.secondaryAction}>
             Log in
           </a>
         </div>

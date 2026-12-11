@@ -4,22 +4,23 @@ import { formatKsh, humanise } from '@suqasa/utils';
 import Link from 'next/link';
 import { MdEmail, MdLocationOn, MdPhone } from 'react-icons/md';
 
+import { IMAGES } from '@/assets/images';
+
 import styles from './PropertyDetails.module.css';
 
-const FALLBACK_IMAGE = '/images/properties-hero.jpg';
+const FALLBACK_IMAGE = IMAGES.propertiesHero.src;
 
 /** Props for {@link PropertyDetails}. */
 export interface PropertyDetailsProps {
   listing: PropertyDetail;
-  portalUrl: string;
 }
 
 /**
  * Full listing view with gallery, facts and landlord contact.
- * @param props The listing and the portal URL for applying.
+ * @param props The listing.
  * @returns The detail view.
  */
-export function PropertyDetails({ listing, portalUrl }: PropertyDetailsProps) {
+export function PropertyDetails({ listing }: PropertyDetailsProps) {
   const facts = [
     { label: 'Type', value: humanise(listing.property_type) },
     { label: 'Bedrooms', value: listing.bedrooms },
@@ -69,7 +70,7 @@ export function PropertyDetails({ listing, portalUrl }: PropertyDetailsProps) {
         <a href={`mailto:${listing.landlord.email}`} className={styles.contactLink}>
           <MdEmail aria-hidden="true" /> {listing.landlord.email}
         </a>
-        <a href={`${portalUrl}/register`} className={styles.apply}>
+        <a href="/register" className={styles.apply}>
           Create an account to apply
         </a>
       </aside>

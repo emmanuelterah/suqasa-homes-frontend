@@ -37,6 +37,7 @@ export function FeaturedAreas({ areas }: FeaturedAreasProps) {
                 src={area.image}
                 alt={area.title}
                 fill
+                placeholder="blur"
                 sizes="(max-width: 768px) 100vw, 25vw"
                 className={styles.image}
               />

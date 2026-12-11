@@ -33,6 +33,7 @@ export function FeaturedOffers({ offers }: FeaturedOffersProps) {
                 src={offer.image}
                 alt={offer.title}
                 fill
+                placeholder="blur"
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className={styles.image}
               />
