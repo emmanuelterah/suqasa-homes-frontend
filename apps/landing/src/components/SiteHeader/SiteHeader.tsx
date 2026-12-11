@@ -53,7 +53,8 @@ function isCurrent(href: string, pathname: string): boolean {
 
 /**
  * Fixed site header. It stays quiet so the page leads: plain text links with a
- * thin underline that slides to the current section, and the account actions
+ * sliding underline (Home is left to the logo on wide screens and listed only
+ * in the narrow-screen menu), and the account actions
  * side by side at the trailing edge. The bar adapts to what is behind it,
  * clear over a hero photo, dark while the photo is still underneath and light
  * over the page's content, so its text always has strong contrast. On narrow
@@ -96,7 +97,9 @@ export function SiteHeader({ links }: SiteHeaderProps) {
     const active = listRef.current?.querySelector<HTMLElement>(
       '[aria-current="page"] [data-link-text]',
     );
-    setIndicator(active ? { x: active.offsetLeft, width: active.offsetWidth } : null);
+    setIndicator(
+      active && active.offsetWidth > 0 ? { x: active.offsetLeft, width: active.offsetWidth } : null,
+    );
   }, []);
 
   useLayoutEffect(() => {
@@ -173,7 +176,7 @@ export function SiteHeader({ links }: SiteHeaderProps) {
           >
             <li className={styles.indicator} aria-hidden="true" role="presentation" />
             {links.map((link) => (
-              <li key={link.href}>
+              <li key={link.href} className={link.href === '/' ? styles.homeItem : undefined}>
                 <Link
                   href={link.href}
                   className={styles.link}

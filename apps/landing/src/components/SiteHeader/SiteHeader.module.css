@@ -163,6 +163,12 @@
   font-weight: 600;
 }
 
+@media (min-width: 961px) {
+  .homeItem {
+    display: none;
+  }
+}
+
 .links:not([data-ready]) .link[aria-current='page'] span {
   text-decoration: underline 2px var(--bar-accent);
   text-underline-offset: 0.6rem;
