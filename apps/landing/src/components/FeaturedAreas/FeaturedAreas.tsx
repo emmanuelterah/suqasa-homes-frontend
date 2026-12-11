@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { BsArrowRightShort } from 'react-icons/bs';
+import { HiArrowRight } from 'react-icons/hi2';
 
 import type { FeaturedArea } from '@/content/featured';
 
@@ -12,47 +12,57 @@ export interface FeaturedAreasProps {
 }
 
 /**
- * Grid of recommended neighbourhoods, each linking to a filtered search.
+ * Grid of recommended neighbourhoods, each linking to a filtered search. The
+ * photo carries the card; the city and title sit on a soft scrim so the whole
+ * tile reads as one tappable place.
  * @param props Areas to show.
  * @returns The section.
  */
 export function FeaturedAreas({ areas }: FeaturedAreasProps) {
   return (
-    <section id="featured-areas" className={styles.section}>
+    <section id="featured-areas" className={styles.section} aria-labelledby="areas-title">
       <header className={styles.intro}>
-        <h2 className={styles.title}>Best recommendations</h2>
-        <p className={styles.lead}>
-          Start your journey to the perfect home with expert advice and personalised service.
-        </p>
+        <div>
+          <h2 id="areas-title" className={styles.title}>
+            Best recommendations
+          </h2>
+          <p className={styles.lead}>
+            Start your journey to the perfect home with expert advice and personalised service.
+          </p>
+        </div>
+        <Link href="/properties" className={styles.seeAll}>
+          All properties
+          <HiArrowRight aria-hidden="true" />
+        </Link>
       </header>
-      <div className={styles.grid}>
-        {areas.map((area, index) => (
-          <Link
-            key={area.id}
-            href={{ pathname: '/properties', query: { city: area.city } }}
-            className={styles.card}
-          >
-            <div className={styles.imageWrap}>
+      <ul className={styles.grid}>
+        {areas.map((area) => (
+          <li key={area.id}>
+            <Link
+              href={{ pathname: '/properties', query: { city: area.city } }}
+              className={styles.card}
+            >
               <Image
                 src={area.image}
-                alt={area.title}
+                alt=""
                 fill
                 placeholder="blur"
-                sizes="(max-width: 768px) 100vw, 25vw"
+                sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw"
                 className={styles.image}
               />
-              <div className={styles.overlay}>
-                <h3>{area.title}</h3>
-                <BsArrowRightShort aria-hidden="true" className={styles.arrow} />
-              </div>
-            </div>
-            <div className={styles.footer}>
-              <span className={styles.number}>{String(index + 1).padStart(2, '0')}</span>
-              <span className={styles.city}>{area.city}</span>
-            </div>
-          </Link>
+              <span className={styles.overlay}>
+                <span className={styles.text}>
+                  <span className={styles.city}>{area.city}</span>
+                  <span className={styles.name}>{area.title}</span>
+                </span>
+                <span className={styles.arrow} aria-hidden="true">
+                  <HiArrowRight />
+                </span>
+              </span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

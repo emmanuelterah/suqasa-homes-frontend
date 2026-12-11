@@ -27,13 +27,16 @@ export function PropertyGrid({ listings, total }: PropertyGridProps) {
   return (
     <section aria-label="Search results">
       <p className={styles.count}>
-        Showing {listings.length} of {total} {total === 1 ? 'property' : 'properties'}
+        Showing <strong>{listings.length}</strong> of {total}{' '}
+        {total === 1 ? 'property' : 'properties'}
       </p>
-      <div className={styles.grid}>
+      <ul className={styles.grid}>
         {listings.map((listing) => (
-          <PropertyCard key={listing.id} listing={listing} />
+          <li key={listing.id}>
+            <PropertyCard listing={listing} />
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
